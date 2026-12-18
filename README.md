@@ -28,7 +28,7 @@ Pulse is built on [Electron](https://github.com/atom36942/electron), a Postgres-
 You need Postgres and Electron at the version the `Dockerfile` names:
 
 ```bash
-cargo install --git https://github.com/atom36942/electron --tag v1.3.0 electron
+cargo install --git https://github.com/atom36942/electron --tag v2.0.0 electron
 ```
 
 Write a `.env` with the three secrets (`electron guide settings`): `config_postgres_url` pointing at an empty database, `config_token_secret_key` and `config_root_user_password`. Then see what Electron will create, and start it:
