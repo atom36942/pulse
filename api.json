@@ -1,0 +1,7 @@
+{
+  "GET /private/user-read":           {"is_off": false},
+  "GET /private/object-read/{table}": {"access": {"task": {}, "task_comment": {}, "users": {"allowed_column": ["id", "username"]}}},
+  "POST /my/object-create/{table}":   {"access": {"task": {}, "task_comment": {}}},
+  "PUT /my/object-update/{table}":    {"access": {"task": {"owner_column": ["created_by_id", "assigned_to_id"]}, "task_comment": {}}},
+  "DELETE /my/object-delete/{table}": {"access": {"task": {"owner_column": ["created_by_id", "assigned_to_id"]}, "task_comment": {}}}
+}

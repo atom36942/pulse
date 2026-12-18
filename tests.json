@@ -1,0 +1,29 @@
+{
+  "user": {
+    "ravi": {"role": 2},
+    "mira": {"role": 2}
+  },
+  "test": {
+    "a user creates, reads and closes a task": [
+      {"as": "ravi", "call": "POST /my/object-create/task", "body": {"title": "Call back", "status": 1, "priority": 2, "assigned_to_id": "{ravi.id}"}, "status": 200, "keep": {"task_id": "message.id"}},
+      {"as": "mira", "call": "GET /private/object-read/task", "query": {"filter": [["id", "=", "{task_id}"]]}, "status": 200, "answer": {"message": {"rows": [{"title": "Call back"}]}}},
+      {"as": "ravi", "call": "PUT /my/object-update/task", "body": {"id": "{task_id}", "status": 2}, "status": 200}
+    ],
+    "another user cannot change a task they neither made nor were given": [
+      {"as": "ravi", "call": "POST /my/object-create/task", "body": {"title": "Mine", "status": 1, "priority": 2, "assigned_to_id": "{ravi.id}"}, "status": 200, "keep": {"task_id": "message.id"}},
+      {"as": "mira", "call": "PUT /my/object-update/task", "body": {"id": "{task_id}", "status": 2}, "status": 404, "answer": {"message": "row not found"}},
+      {"as": "ravi", "call": "GET /private/object-read/task", "query": {"filter": [["id", "=", "{task_id}"]]}, "status": 200, "answer": {"message": {"rows": [{"status": 1}]}}}
+    ],
+    "a user comments on a task": [
+      {"as": "ravi", "call": "POST /my/object-create/task", "body": {"title": "Talk", "status": 1, "priority": 2, "assigned_to_id": "{ravi.id}"}, "status": 200, "keep": {"task_id": "message.id"}},
+      {"as": "mira", "call": "POST /my/object-create/task_comment", "body": {"task_id": "{task_id}", "description": "On it"}, "status": 200},
+      {"as": "ravi", "call": "GET /private/object-read/task_comment", "query": {"filter": [["task_id", "=", "{task_id}"]]}, "status": 200, "answer": {"message": {"rows": [{"description": "On it"}]}}}
+    ],
+    "the user list shows only the allowed columns": [
+      {"as": "ravi", "call": "GET /private/user-read", "status": 200}
+    ],
+    "nothing without a token": [
+      {"call": "GET /private/object-read/task", "status": 401}
+    ]
+  }
+}

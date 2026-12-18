@@ -1,0 +1,52 @@
+{
+  "extension": ["pg_trgm"],
+  "table": {
+    "task": {
+      "column": [
+        "id",
+        "created_at",
+        "created_by_id",
+        "updated_at",
+        "updated_by_id",
+        {"name": "priority", "datatype": "smallint", "default": "2"},
+        {"name": "status", "datatype": "smallint", "is_not_null": true, "default": "1"},
+        {"name": "assigned_to_id", "datatype": "bigint", "is_not_null": true},
+        {"name": "due_date", "datatype": "date"},
+        {"name": "tags", "datatype": "text[]"},
+        {"name": "link_url", "datatype": "text"},
+        {"name": "title", "datatype": "text", "is_not_null": true},
+        {"name": "description", "datatype": "text"}
+      ],
+      "index": [
+        {"method": "btree", "on": "status, id"},
+        {"method": "btree", "on": "priority, id"},
+        {"method": "btree", "on": "assigned_to_id, id"},
+        {"method": "btree", "on": "due_date"},
+        {"method": "gin", "on": "tags"},
+        {"method": "gin", "on": "title gin_trgm_ops"}
+      ],
+      "check": {
+        "task_title_length": "char_length(title) <= 100"
+      }
+    },
+    "task_comment": {
+      "column": [
+        "id",
+        "created_at",
+        "created_by_id",
+        "updated_at",
+        "updated_by_id",
+        {"name": "task_id", "datatype": "bigint", "is_not_null": true},
+        {"name": "description", "datatype": "text", "is_not_null": true}
+      ],
+      "index": [
+        {"method": "btree", "on": "task_id, id"}
+      ],
+      "parent": [
+        {"column": "task_id", "table": "task"}
+      ]
+    }
+  },
+  "sql": {},
+  "message": {}
+}

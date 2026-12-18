@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en" data-storage-key="pulse" data-default-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Pulse</title>
+    <link rel="stylesheet" href="/static/pulse/css/pulse.css" />
+    <script src="/static/pulse/js/settings.js"></script>
+    <script src="/static/pulse/js/account.js"></script>
+    <script src="/static/pulse/js/sync.js"></script>
+    <script src="/static/pulse/js/toast.js"></script>
+    <script src="/static/pulse/js/download.js"></script>
+    <script src="/static/pulse/js/picker.js"></script>
+    <script type="module" src="/static/pulse/js/app.js"></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 1 0-2.34 5.66" />
+        <path d="M20 4v7h-7" />
+      </symbol>
+    </svg>
+    <main id="loginView" class="login">
+      <div class="brand-wordmark" aria-label="Pulse">Pulse</div>
+      <div class="login-layout">
+        <section class="intro" aria-labelledby="loginTitle">
+          <span class="group-badge">TEAM WORKSPACE</span>
+          <h1 id="loginTitle">Task management for your team</h1>
+          <p>Raise, assign and close work in one place.</p>
+          <div class="login-features">
+            <div class="login-feature">
+              <span class="feature-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="5" height="16" rx="1" />
+                  <rect x="10" y="4" width="5" height="11" rx="1" />
+                  <rect x="17" y="4" width="4" height="14" rx="1" /></svg
+              ></span>
+              <div><strong>Kanban</strong><p>Move tasks between statuses with drag and drop.</p></div>
+            </div>
+            <div class="login-feature">
+              <span class="feature-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" /></svg
+              ></span>
+              <div><strong>Comments in place</strong><p>The discussion stays with the task it belongs to.</p></div>
+            </div>
+            <div class="login-feature">
+              <span class="feature-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M22 19V8" /></svg
+              ></span>
+              <div><strong>Dashboard</strong><p>Tasks by assignee and status at a glance.</p></div>
+            </div>
+            <div class="login-feature">
+              <span class="feature-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M8 3v4m8-4v4M3 10h18" /></svg
+              ></span>
+              <div><strong>Calendar</strong><p>Due dates laid out clearly, month by month.</p></div>
+            </div>
+          </div>
+        </section>
+        <form id="loginForm" class="card">
+          <div class="login-head"><h2>Login</h2><p id="loginRole"></p></div>
+          <input type="hidden" id="role" value="2" />
+          
+          <div class="login-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M4 21v-3a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v3" />
+            </svg>
+            <input id="username" autocomplete="username" maxlength="120" required placeholder=" " /><label for="username">Username</label>
+          </div>
+          
+          <div class="login-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+            </svg>
+            <input id="password" type="password" autocomplete="current-password" maxlength="120" required placeholder=" " /><label for="password">Password</label><button
+              id="passwordToggle"
+              class="password-toggle"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg class="password-show-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" /></svg
+              ><svg class="password-hide-icon hidden" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 3 18 18" />
+                <path
+                  d="M10.6 5.2A11.4 11.4 0 0 1 12 5c6.5 0 10 7 10 7a17.4 17.4 0 0 1-2.1 3.1M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"
+                />
+                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+              </svg>
+            </button>
+          </div>
+          <button id="loginBtn" type="submit">Login</button>
+        </form>
+      </div>
+    </main>
+
+    <main id="appView" class="app hidden">
+      <!-- ==== header ==== -->
+      <header class="topbar">
+        <a id="brandHome" class="brand" href="/page/pulse" aria-label="Pulse home">
+          <div class="mark">P</div>
+          <span class="brand-text">
+            <span class="brand-name">Pulse</span>
+            <span id="electronVersion" class="electron-version" title="The Electron version this server runs"></span>
+          </span>
+        </a>
+        <div class="top-spacer"></div>
+        <div class="header-actions">
+          <button id="newTaskBtn" class="header-dashboard-btn header-icon-btn header-add-btn" type="button" aria-label="Add task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span class="header-label">Add task</span>
+          </button>
+          <div class="actions-area">
+            <button id="actionsBtn" class="header-dashboard-btn header-icon-btn" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="false" aria-controls="actionsMenu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="header-label">More</span><svg class="actions-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="actionsMenu" class="account-menu actions-menu hidden" role="menu" aria-label="More">
+              <button id="dashboardBtn" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M22 19V8" /></svg>Dashboard</button>
+              <button id="calendarBtn" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4m8-4v4M3 10h18" /></svg>Calendar</button>
+              <button id="taskExportBtn" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg>Export tasks</button>
+              <button id="userManagement" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Users</button>
+            </div>
+          </div>
+        </div>
+        <div class="account">
+          <button id="accountBtn" class="avatar" type="button" aria-label="Account menu" aria-expanded="false">
+            <span id="avatarText">USR</span>
+          </button>
+          <div id="accountMenu" class="account-menu hidden" role="menu">
+            <button id="profileBtn" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My profile</button>
+            <button id="sync" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.6-1L20 9M4 15l2.3 3A7 7 0 0 0 17.9 17"/></svg>Sync</button>
+            <button id="settings" class="account-menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+            <button id="logoutBtn" class="account-menu-item account-menu-logout" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M15 4h5v16h-5"/></svg>Logout</button>
+          </div>
+        </div>
+      </header>
+      <!-- ==== task list ==== -->
+      <section id="tasksView" class="shell">
+        <!-- ==== filter row: the filters in one card (Clear filters at its right end); the view icons and Refresh outside it ==== -->
+        <div class="list-toolbar">
+          <div class="filters">
+            <!-- My: one click sets Assignee to you; Clear filters resets it like any filter -->
+            <button id="myTasksBtn" class="btn secondary my-tasks" type="button" aria-label="My tasks: set Assignee to you" title="My tasks">My</button>
+            <select data-searchable id="assigneeFilter" class="input" aria-label="Assignee">
+              <option value="">Assignee</option>
+            </select>
+            <select data-searchable id="statusFilter" class="input" aria-label="Status">
+              <option value="">Status</option>
+            </select>
+            <select data-searchable id="priorityFilter" class="input" aria-label="Priority">
+              <option value="">Priority</option>
+            </select>
+            <select data-searchable id="tagFilter" class="input" aria-label="Tag">
+              <option value="">Tag</option>
+            </select>
+            <select data-searchable id="dueDateFilter" class="input" aria-label="Due date">
+              <option value="">Due date</option>
+              <option value="none">No due date</option>
+              <option value="set">Has due date</option>
+              <option value="overdue">Past due date</option>
+              <option value="past_7">Past 7 days</option>
+              <option value="today">Due today</option>
+              <option value="next_7">Next 7 days</option>
+              <option value="next_30">Next 30 days</option>
+            </select>
+            <!-- Created: when the task was made, in the browser's local days; Custom range opens createdRangeModal -->
+            <select data-searchable id="createdFilter" class="input" aria-label="Created">
+              <option value="">Created</option>
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="last_7">Last 7 days</option>
+              <option value="last_30">Last 30 days</option>
+              <option value="this_month">This month</option>
+              <option value="last_month">Last month</option>
+              <option value="last_90">Last 90 days</option>
+              <option value="this_year">This year</option>
+              <option value="custom">Custom range…</option>
+            </select>
+            <form id="filterForm" class="filter-search">
+            <!-- search one column at a time, picked at the left (Title or ID); runs on Enter or the search button, never while typing -->
+            <div class="search-box">
+              <select id="searchField" class="search-field" aria-label="Search by">
+                <option value="title">Title</option>
+                <option value="id">ID</option>
+              </select>
+              <input id="searchFilter" class="search-input" placeholder="Search" aria-label="Search task titles" /><button class="search-clear" type="button" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+              <button class="search-submit" type="submit" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            </form>
+            <button
+              id="clearFiltersBtn"
+              class="btn clear-filters-text"
+              type="button"
+              aria-label="Clear filters"
+              disabled
+            >
+              <span class="clear-label-full">Clear filters</span><span class="clear-label-short">Clear</span>
+            </button>
+          </div>
+          <div class="list-controls">
+            <div class="filter-action-card task-control-card" role="group" aria-label="View">
+              <button
+                id="taskKanbanViewBtn"
+                class="btn secondary filter-icon view-toggle-icon active"
+                type="button"
+               
+                aria-label="Kanban view"
+                aria-pressed="true"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="5" height="16" rx="1" />
+                  <rect x="10" y="4" width="5" height="10" rx="1" />
+                  <rect x="17" y="4" width="4" height="13" rx="1" />
+                </svg></button
+              ><button
+                id="taskTableViewBtn"
+                class="btn secondary filter-icon view-toggle-icon"
+                type="button"
+               
+                aria-label="Table view"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="1.5" />
+                  <path d="M3 9.5h18M3 14.5h18M9 9.5V20" />
+                </svg>
+              </button>
+            </div>
+            <button id="taskRefreshBtn" class="btn secondary refresh-btn" type="button" aria-label="Refresh tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh" /></svg><span>Refresh</span></button>
+          </div>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <div id="taskPager" class="pager" role="group" aria-label="Pages">
+          <button
+            id="prevBtn"
+            class="btn secondary pager-btn"
+            type="button"
+            aria-label="Previous page"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button
+          ><span id="pageLabel" class="pager-label">Page 1</span
+          ><button id="nextBtn" class="btn secondary pager-btn" type="button" aria-label="Next page" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==== dialogs ==== -->
+    <dialog id="dashboardView" class="modal dashboard-modal" aria-labelledby="dashboardTitle">
+      <div class="modal-header">
+        <div><h2 id="dashboardTitle">Dashboard</h2></div>
+        <div class="modal-header-actions">
+          <button id="dashboardRefreshBtn" class="icon-btn task-refresh-icon" type="button" aria-label="Refresh dashboard">
+            <svg aria-hidden="true"><use href="#icon-refresh" /></svg></button
+          ><button class="modal-close" type="button" aria-label="Close" id="closeDashboardBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+      </div>
+        <div class="modal-body dashboard-modal-body">
+          <div class="dashboard-grid">
+            <section id="dashboardAssigneePanel" class="chart-card status-matrix-card">
+              <div id="assigneeStatusChart" class="dashboard-matrix-wrap"><div class="chart-empty">Loading…</div></div>
+            </section>
+          </div>
+        </div>
+    </dialog>
+
+    <dialog id="calendarView" class="modal calendar-modal" aria-labelledby="calendarTitle">
+      <div class="modal-header calendar-head">
+        <div><h2 id="calendarTitle">Calendar</h2></div>
+        <select data-searchable id="calendarAssignee" class="input calendar-assignee" aria-label="Calendar assignee">
+          <option value="">All assignees</option>
+        </select>
+        <div class="modal-header-actions">
+          <button id="calendarRefreshBtn" class="icon-btn task-refresh-icon" type="button" aria-label="Refresh calendar">
+            <svg aria-hidden="true"><use href="#icon-refresh" /></svg></button
+          ><button class="modal-close" type="button" aria-label="Close" id="closeCalendarBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+      </div>
+        <div class="modal-body calendar-modal-body">
+          <div class="calendar-toolbar">
+            <button id="calendarPrevBtn" class="icon-btn" type="button" aria-label="Previous month">‹</button
+            ><strong id="calendarMonthLabel"></strong
+            ><button id="calendarNextBtn" class="icon-btn" type="button" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+            ><span>Sat</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+    </dialog>
+
+    <dialog id="taskModal" class="modal task-modal" aria-labelledby="taskModalTitle">
+      <form id="taskForm" class="modal-form">
+        <div class="modal-header">
+          <div>
+            <h2 id="taskModalTitle">Add task</h2>
+            <p id="taskModalSubtitle" class="hidden"></p>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close" id="closeTaskModalBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="details-grid task-form-card">
+            <div class="field">
+              <label class="field-label-row" for="taskTitle"
+                ><span>Title <span class="required">*</span></span
+                ><small id="taskTitleHelp" class="field-help">0 / 100</small></label
+              ><textarea id="taskTitle" class="input task-title" rows="1" required maxlength="100" aria-describedby="taskTitleHelp"></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label-row" for="taskDescription"
+                ><span>Description</span><small id="taskDescriptionHelp" class="field-help">0 / 5,000</small></label
+              ><textarea id="taskDescription" class="input" aria-describedby="taskDescriptionHelp"></textarea>
+            </div>
+          </div>
+          <div class="meta-grid task-form-card">
+            <div class="field">
+              <label for="taskAssignee">Assignee <span class="required">*</span></label
+              ><select data-searchable id="taskAssignee" class="input" required>
+                <option value="">Select user</option>
+              </select>
+            </div>
+            <div id="statusField" class="field">
+              <label for="taskStatus">Status <span class="required">*</span></label
+              ><select id="taskStatus" class="input" required></select>
+            </div>
+            <div class="field">
+              <label for="taskDue">Due date</label><input id="taskDue" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="taskLinkUrl">Link URL</label><input id="taskLinkUrl" class="input" type="url" />
+            </div>
+            <div class="field">
+              <label for="taskPriority">Priority</label
+              ><select data-searchable id="taskPriority" class="input"></select>
+            </div>
+            <div class="field">
+              <label for="taskTags">Tags</label>
+              <div id="taskTagEditor" class="tag-editor">
+                <div id="taskTagChips" class="tag-chips"></div>
+                <input id="taskTags" class="tag-entry" autocomplete="off" aria-describedby="taskTagsHelp" />
+              </div>
+              <small id="taskTagsHelp" class="field-help">Press Enter to add</small>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelTaskBtn" type="button" class="btn secondary">Cancel</button
+          ><button id="saveTaskBtn" class="btn" type="submit">Create task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="commentDrawer" class="modal task-view-modal" aria-labelledby="commentTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="commentTitle">Task detail</h2>
+          <p id="commentSub" class="task-detail-sub"></p>
+        </div>
+        <div class="modal-header-actions task-view-head-actions">
+            <button
+              id="editTaskDetailBtn"
+              class="icon-btn task-header-action"
+              type="button"
+              aria-label="Edit task"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+                <path d="m14 7 3 3" />
+              </svg></button
+            ><button
+              id="deleteTaskDetailBtn"
+              class="icon-btn task-header-action delete-task-detail"
+              type="button"
+              aria-label="Delete task"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" />
+              </svg></button
+            ><button
+              id="shareTaskDetailBtn"
+              class="icon-btn task-header-action"
+              type="button"
+              aria-label="Share task"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+              </svg></button
+            ><button
+              id="duplicateTaskDetailBtn"
+              class="icon-btn task-header-action"
+              type="button"
+              aria-label="Duplicate task"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="11" rx="2" />
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+              </svg></button
+            ><button
+              id="refreshTaskDetailBtn"
+              class="icon-btn task-refresh-icon"
+              type="button"
+              aria-label="Refresh task detail"
+            >
+              <svg aria-hidden="true"><use href="#icon-refresh" /></svg></button
+            ><button class="modal-close" type="button" aria-label="Close" id="closeComments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+      </div>
+        <div class="modal-body task-view-grid">
+          <section class="task-details-pane"><div id="taskDetail" class="task-detail-cards"></div></section>
+          <section class="comments-pane">
+            <div class="comments-title">Comments</div>
+            <div id="commentList" class="comments"></div>
+            <form id="commentForm" class="comment-form">
+              <textarea id="commentInput" class="input comment-input" rows="1" maxlength="2000" placeholder="Add a comment…" aria-label="Add a comment" required></textarea><button
+                id="commentBtn"
+                class="btn"
+                type="submit"
+              >
+                Send
+              </button>
+            </form>
+          </section>
+        </div>
+    </dialog>
+
+    <dialog id="confirmModal" class="modal confirm-box" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="confirmTitle">Confirm</h2>
+          <p id="confirmSubtitle" class="hidden"></p>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" id="confirmCloseBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      </div>
+      <div id="confirmBody" class="modal-body">
+        <p id="confirmMessage" class="confirm-message"></p>
+        <table id="confirmTable" class="cache-table hidden">
+          <thead>
+            <tr>
+              <th id="confirmHead1">#</th>
+              <th id="confirmHead2">API</th>
+              <th id="confirmHead3">Response message</th>
+            </tr>
+          </thead>
+          <tbody id="confirmTableBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn secondary" type="button">Cancel</button
+        ><button id="confirmOkBtn" class="btn" type="button">Confirm</button>
+      </div>
+    </dialog>
+
+    <dialog id="commentEditModal" class="modal confirm-box" aria-labelledby="commentEditTitle">
+      <form id="commentEditForm" class="modal-form">
+        <div class="modal-header">
+          <div>
+            <h2 id="commentEditTitle">Edit comment</h2>
+            <p id="commentEditSubtitle"></p>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close" id="closeCommentEditBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="commentEditInput">Description <span class="required">*</span></label
+            ><textarea id="commentEditInput" class="input" maxlength="2000" required></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelCommentEditBtn" class="btn secondary" type="button">Cancel</button
+          ><button id="saveCommentEditBtn" class="btn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Created filter: a custom range of local days (either end may be empty; both inclusive) -->
+    <dialog id="createdRangeModal" class="modal confirm-box" aria-labelledby="createdRangeTitle">
+      <form id="createdRangeForm" class="modal-form">
+        <div class="modal-header">
+          <div>
+            <h2 id="createdRangeTitle">Created between</h2>
+            <p>Leave a date empty for no limit on that side</p>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close" id="closeCreatedRangeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="modal-body created-range-grid">
+          <div class="field"><label for="createdFrom">From</label><input id="createdFrom" class="input" type="date" /></div>
+          <div class="field"><label for="createdTo">To</label><input id="createdTo" class="input" type="date" /></div>
+          <p id="createdRangeNote" class="created-range-note hidden"></p>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelCreatedRangeBtn" class="btn secondary" type="button">Cancel</button
+          ><button class="btn" type="submit">Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- My profile and the password form (built in app.js) -->
+    <dialog id="accountDialog" class="modal account-dialog" aria-labelledby="accountDialogTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="accountDialogTitle"></h2>
+          <p id="accountDialogSub" class="hidden"></p>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" id="closeAccountDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      </div>
+      <div id="accountDialogBody" class="modal-body"></div>
+      <div id="accountDialogActions" class="modal-actions hidden"></div>
+    </dialog>
+
+    <dialog id="exportModal" class="modal export-dialog" aria-labelledby="exportTitle">
+      <form id="exportForm" class="modal-form" novalidate>
+        <div class="modal-header">
+          <div>
+            <h2 id="exportTitle">Export tasks</h2>
+            <p>CSV · one row per task</p>
+          </div>
+          <button class="modal-close" type="button" aria-label="Close" id="exportCloseBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="modal-body export-body">
+          <label id="exportScope" class="export-scope">
+            <input id="exportUseFilters" type="checkbox" />
+            <span><strong>Use the filters applied on the main page</strong><small id="exportScopeHint"></small><ul id="exportFilterList" class="export-filter-list hidden"></ul></span>
+          </label>
+          <div class="export-options">
+            <div class="field">
+              <label for="exportRows">Rows</label
+              ><div class="export-rows"><input id="exportRows" class="input" type="number" min="1" step="1" inputmode="numeric" required><button class="export-rows-toggle" type="button" aria-label="Row choices" aria-haspopup="listbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="exportRowsMenu" class="export-rows-menu hidden" role="listbox"></ul></div>
+            </div>
+            <div class="field">
+              <label for="exportOrder">Order</label
+              ><select id="exportOrder" class="input">
+                <option value="id desc">Newest first</option>
+                <option value="id asc">Oldest first</option>
+              </select>
+            </div>
+          </div>
+          <p id="exportPreview" class="export-note" role="status"></p>
+        </div>
+        <div class="modal-actions">
+          <button id="exportCancelBtn" class="btn secondary" type="button">Cancel</button
+          ><button id="exportStartBtn" class="btn" type="submit">Download CSV</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

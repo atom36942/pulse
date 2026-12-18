@@ -1,0 +1,11 @@
+{
+  "server": {
+    "is_behind_proxy": true,
+    "root_page": "pulse",
+    "timezone": "Asia/Kolkata"
+  },
+  "label": {
+    "task": {"priority": {"1": "Low", "2": "Medium", "3": "High"}, "status": {"1": "To Do", "2": "In Progress", "3": "Blocked", "4": "Review", "5": "Done"}},
+    "users": {"role": {"2": "General"}}
+  }
+}

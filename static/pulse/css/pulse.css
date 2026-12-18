@@ -1,0 +1,3846 @@
+/* ==== theme ==== */
+/* The apps' shared theme: paste this block unchanged as the first section of static_extend/<app>/css/<app>.css (no separate file, so no extra request).
+   One navy accent (#1a396f; dark mode a brighter #24508f fill and #9db9ea text) on neutral greys (shadcn-style: soft borders, corners from three tokens only: --radius 6px on every control (buttons, inputs, selects, tabs), --radius-lg 12px on containers (cards, panels, dialogs, menus, table wraps), --radius-sm 4px on small inner parts; 999px pills and 50% dots, clear focus ring). Dialog headers are filled --brand with white text; table and column headers use --brand-tint. Every colour in the app uses these tokens; status colours keep their meaning. */
+:root {
+  --brand: #1a396f;
+  --brand-hover: #142c57;
+  --brand-soft: #edf2fa;
+  --brand-line: #b7c8e3;
+  --brand-tint: #dce6f5;
+  --brand-ink: #1a396f; /* the brand as text and icons; --brand is the fill under white text */
+  --on-brand-soft: #dce6f5; /* a subtitle on a --brand header */
+  --on-brand: #fff;
+  --on-brand-line: rgba(255, 255, 255, .35);
+  --on-brand-hover: rgba(255, 255, 255, .16);
+  --bg: #f7f8fa;
+  --surface: #fff;
+  --surface-2: #f2f4f7;
+  --ink: #1f2933;
+  --muted: #5f6b7a;
+  --faint: #8a94a3;
+  --line: #e3e7ed;
+  --line-strong: #cfd5de;
+  --ring: 0 0 0 3px rgba(26, 57, 111, .22);
+  --success: #2e7d4f;
+  --success-soft: #e8f4ec;
+  --warning: #9a6200;
+  --warning-soft: #fdf3e1;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --info: #2f6bad;
+  --info-soft: #eaf1f9;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, .14);
+  --backdrop: rgba(16, 24, 40, .45);
+  --toast-bg: #1f2933;
+  --font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* sizes: every app takes its sizes from here (heights, paddings, type), so all pages line up */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs: 13px;
+  --fs-lg: 17px;
+  --topbar-h: 64px;
+  --topbar-pad: 24px;
+  --mark: 32px;
+  --avatar: 36px;
+  --control-h: 36px;
+  --control-pad: 0 10px;
+  --btn-h: 36px;
+  --btn-pad: 0 14px;
+  --btn-sm-h: 30px;
+  --cell-pad: 10px 12px;
+  --dialog-head-pad: 14px 20px;
+  --dialog-pad: 18px 20px;
+  --dialog-actions-pad: 12px 20px;
+  color-scheme: light;
+}
+/* dark: <html data-theme="dark"> (js/settings.js sets it from Settings > Theme; Light is the default, System follows the computer); the same names, darker surfaces, lighter text */
+:root[data-theme="dark"] {
+  --brand: #24508f;
+  --brand-hover: #2c5aa0;
+  --brand-ink: #9db9ea;
+  --brand-soft: #1b293d;
+  --brand-line: #2f4a73;
+  --brand-tint: #1d2e47;
+  --on-brand-soft: #d6e0f2;
+  --bg: #0e1216;
+  --surface: #161b21;
+  --surface-2: #1d232a;
+  --ink: #e4e9ee;
+  --muted: #9aa6b2;
+  --faint: #6e7a86;
+  --line: #283039;
+  --line-strong: #38424d;
+  --ring: 0 0 0 3px rgba(157, 185, 234, .3);
+  --success: #5ec48d;
+  --success-soft: #14301f;
+  --warning: #e3a640;
+  --warning-soft: #33270f;
+  --danger: #f07470;
+  --danger-soft: #3a1a1b;
+  --info: #6ea9ea;
+  --info-soft: #152639;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, .55);
+  --backdrop: rgba(0, 0, 0, .6);
+  --toast-bg: #2b343e;
+  color-scheme: dark;
+}
+/* compact: <html data-density="compact"> (js/settings.js, Settings > Density); smaller rows, fields, buttons and bars, the same layout */
+:root[data-density="compact"] {
+  --topbar-h: 52px;
+  --mark: 28px;
+  --avatar: 30px;
+  --control-h: 30px;
+  --btn-h: 30px;
+  --btn-pad: 0 12px;
+  --btn-sm-h: 26px;
+  --cell-pad: 6px 10px;
+  --dialog-head-pad: 10px 16px;
+  --dialog-pad: 14px 16px;
+  --dialog-actions-pad: 10px 16px;
+}
+/* ==== base ==== */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--font);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+.hidden {
+  display: none !important;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.field label {
+  font-weight: 600;
+  color: var(--muted);
+}
+.required {
+  color: var(--danger);
+}
+.input {
+  width: 100%;
+  height: var(--control-h);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--control-pad);
+  font-size: var(--fs);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+textarea.input {
+  height: auto;
+  min-height: 88px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+/* the task title: one line when short, wrapping to show all 100 characters as it grows (app.js fits the height); no line breaks */
+textarea.input.task-title {
+  min-height: var(--control-h);
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+}
+.btn {
+  height: var(--btn-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  padding: var(--btn-pad);
+  font-size: var(--fs);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.btn:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.btn.secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn.secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.btn.danger,
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-brand);
+}
+.btn.danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.btn.small {
+  height: var(--btn-sm-h);
+  padding: 0 10px;
+}
+.app {
+  min-height: 100vh;
+}
+/* ==== header ==== */
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 var(--topbar-pad);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+/* the logo is a link to the app's home: it looks like the brand, not a link */
+a.brand {
+  color: inherit;
+  text-decoration: none;
+}
+.brand .mark {
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: var(--radius);
+  font-size: 16px;
+}
+/* the name, and under it the Electron version the server runs (from /info): small and quiet; nothing before /info answers */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.electron-version {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+.electron-version:empty {
+  display: none;
+}
+.top-spacer {
+  flex: 1;
+}
+.account {
+  position: relative;
+  margin-left: 2px; /* 16px from the last header button (the topbar's 14px gap + 2px), the same in every app */
+}
+.avatar {
+  width: var(--avatar);
+  height: var(--avatar);
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 14px;
+  font-weight: 700;
+}
+.icon-btn {
+  width: var(--btn-h);
+  height: var(--btn-h);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+.shell {
+  padding: 24px var(--topbar-pad) 48px;
+}
+/* ==== filters ==== */
+.filter-icon {
+  flex: none;
+  padding: 0;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.task-list {
+  display: grid;
+  gap: 8px;
+}
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%235f6b7a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 36px;
+}
+.empty {
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  padding: 54px 20px;
+  color: var(--muted);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.pager span {
+  color: var(--muted);
+}
+.pager .btn:disabled {
+  cursor: not-allowed;
+  filter: none;
+}
+.modal-body {
+  padding: var(--dialog-pad);
+}
+.api-error-table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.api-error-table th,
+.api-error-table td {
+  height: 46px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.api-error-table th {
+  background: var(--brand-tint);
+  color: var(--ink);
+  font-weight: 600;
+}
+.api-error-table th + th,
+.api-error-table td + td {
+  border-left: 1px solid var(--line);
+}
+.api-error-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.api-error-table tbody tr:hover {
+  background: var(--surface-2);
+}
+.api-error-table th:first-child,
+.api-error-table td:first-child {
+  width: 56px;
+  text-align: center;
+}
+.api-error-table th:nth-child(2),
+.api-error-table td:nth-child(2) {
+  width: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.api-error-table th:nth-child(3),
+.api-error-table td:nth-child(3) {
+  width: 170px;
+  padding-left: 18px;
+}
+.api-error-table td:nth-child(3) {
+  overflow-wrap: anywhere;
+}
+.api-path-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--brand-ink);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.api-path-button:hover {
+  text-decoration: underline;
+}
+.api-path-button.expanded {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* ==== toasts and task table ==== */
+.task-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 0;
+}
+.task-table th,
+.task-table td {
+  padding: var(--cell-pad);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.task-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.task-table tbody tr:hover {
+  background: var(--surface-2);
+}
+.task-id {
+  font-weight: 600;
+}
+/* the title shows in full, wrapping onto more lines, so nobody has to open a task to read it (titles are at most 100 characters) */
+.task-table .title-cell span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.task-table .truncate-cell {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.comment {
+  background: var(--surface-2);
+  border-radius: var(--radius-lg);
+}
+.comment-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.comment p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.comment-form {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+.comment-form .input {
+  margin: 0;
+}
+.comment-form .btn {
+  flex: 0 0 auto;
+}
+.comment-form {
+  align-items: flex-end;
+}
+textarea.input.comment-input {
+  min-height: var(--control-h);
+  max-height: 160px;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: auto;
+}
+.confirm-message {
+  margin: 0;
+  color: var(--muted);
+  white-space: pre-line;
+}
+.profile-table,
+.cache-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.profile-table th,
+.profile-table td,
+.cache-table th,
+.cache-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.profile-table tr:last-child th,
+.profile-table tr:last-child td,
+.cache-table tr:last-child td {
+  border-bottom: 0;
+}
+.profile-table th,
+.cache-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+/* ==== toast ==== */
+/* The same notification in every app (js/toast.js builds it): paste this block unchanged into css/<app>.css; it uses the app's --ink, --on-brand, --success, --danger, --fs and --shadow-lg.
+   Bottom right (centred on a phone), a dark box: a green check or a red !, the message (a #number in light green), an optional green open icon after a thin line, then a muted ×.
+   It is a popover (top layer), so the browser's popover defaults are reset here. */
+.toast {
+  --toast-accent: #9fd9b6; /* light green, readable on the dark box */
+  position: fixed;
+  inset: auto 24px 24px auto;
+  margin: 0;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 8px 8px 8px 12px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--toast-bg);
+  color: var(--on-brand);
+  font-size: var(--fs);
+  line-height: 1.4;
+  box-shadow: var(--shadow-lg);
+  overflow: visible;
+}
+.toast:popover-open {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .toast {
+    inset: auto 16px 16px 16px;
+    max-width: none;
+  }
+}
+.toast-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.toast.error .toast-icon {
+  background: var(--danger);
+}
+.toast-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.toast-icon-error,
+.toast.error .toast-icon-ok {
+  display: none;
+}
+.toast.error .toast-icon-error {
+  display: block;
+}
+.toast-text {
+  flex: 1;
+  min-width: 0;
+}
+.toast-id {
+  font-weight: 600;
+  color: var(--toast-accent);
+}
+.toast-divider,
+.toast-open {
+  display: none;
+}
+.toast.has-open .toast-divider {
+  display: block;
+  flex: none;
+  width: 1px;
+  height: 18px;
+  background: rgb(255 255 255 / 0.2);
+}
+.toast-btn {
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: rgb(255 255 255 / 0.55);
+  cursor: pointer;
+}
+.toast-close,
+.toast.has-open .toast-open {
+  display: grid;
+}
+.toast-btn:hover,
+.toast-btn:focus-visible {
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+}
+.toast-open {
+  color: var(--toast-accent);
+  background: rgb(159 217 182 / 0.16);
+}
+.toast-open:hover,
+.toast-open:focus-visible {
+  color: var(--toast-accent);
+  background: rgb(159 217 182 / 0.28);
+}
+.toast-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a task just created: tinted, fading back over 4 seconds (CREATED_HIGHLIGHT_MS) */
+.task-row.just-created,
+.task-row.just-created > td {
+  animation: just-created 4s ease-out;
+}
+@keyframes just-created {
+  0%,
+  40% {
+    background-color: var(--brand-soft);
+    box-shadow: inset 0 0 0 1px var(--brand-line);
+  }
+}
+.chart-card {
+  border: 1px solid var(--line);
+}
+.chart-empty {
+  color: var(--muted);
+  padding: 12px 0;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.confirm-box .cache-table {
+  margin-top: 0;
+}
+.confirm-box .confirm-message:not(.hidden) + .cache-table {
+  margin-top: 14px;
+}
+/* column widths, all here: fixed-length columns (ID, priority, due date, status, ageing) sized to their longest value or header;
+   the assignee's email in full (one line from about 1440px, otherwise it breaks after its @); the title takes the rest */
+.task-table .col-id {
+  width: 72px;
+}
+.task-table .col-priority {
+  width: 112px;
+}
+.task-table .col-assignee {
+  width: clamp(176px, 17vw, 250px);
+}
+.task-table .col-due {
+  width: 116px;
+}
+.task-table .col-status {
+  width: 112px;
+}
+.task-table .col-age {
+  width: 112px;
+}
+.task-table .email-cell {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.task-table .email-cell .nowrap {
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .topbar {
+    padding: 0 16px;
+  }
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+#taskDue.date-empty {
+  color: transparent;
+}
+#taskDue.date-empty::-webkit-datetime-edit {
+  color: transparent;
+}
+#taskDue::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+}
+.task-table .title-cell {
+  width: auto;
+  max-width: none;
+  color: var(--ink);
+}
+.comments-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+.task-view-modal {
+  min-width: 0;
+}
+/* ==== task view ==== */
+.task-view-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1.1fr);
+  gap: 10px;
+  background: var(--bg);
+}
+.task-details-pane {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+}
+.comments-pane {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.comments-pane .comments {
+  min-height: 0;
+  flex: 1;
+  padding: 8px 12px;
+  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.comments-pane .comment-form {
+  flex: none;
+  padding: 10px 12px;
+  gap: 7px;
+}
+@media (max-width: 720px) {
+  .task-view-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(190px, 40%) minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+.comments-empty {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+}
+.field-help {
+  color: var(--muted);
+}
+.field-help.limit {
+  color: var(--danger);
+  font-weight: 700;
+}
+.task-form-card {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+}
+.task-form-card + .task-form-card {
+  margin-top: 10px;
+}
+.meta-grid.task-form-card .field:nth-last-child(-n + 2),
+.details-grid.task-form-card .field:last-child {
+  margin-bottom: 0;
+}
+.task-detail-cards {
+  display: grid;
+  height: 100%;
+  padding: 0;
+  gap: 10px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.detail-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+}
+/* the due date in the task detail, for the creator or assignee: a button in Pulse's date format (06-Nov-2026) opening the date picker of a hidden input (saved on change), red when overdue */
+.detail-due {
+  position: relative;
+  display: inline-block;
+}
+.detail-due-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 30px;
+  padding: 0 10px;
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+.detail-due-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.detail-due-btn.due-overdue {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.detail-due-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.detail-title-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.detail-description-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+  overflow: auto;
+  padding: 0 4px 8px 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.task-meta-table {
+  table-layout: fixed;
+}
+.task-meta-table th {
+  width: 92px;
+}
+.task-meta-table td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.task-table tbody tr {
+  cursor: pointer;
+}
+.task-detail-cards .detail-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.task-detail-cards .detail-card:first-child {
+  padding: 4px 12px;
+}
+.task-detail-cards .detail-card:first-child th,
+.task-detail-cards .detail-card:first-child td {
+  padding: 5px 0;
+}
+.task-copy-card {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.comments-pane .comments-title {
+  padding: 10px 12px 6px;
+}
+.comments-pane .comment {
+  padding: 8px 10px;
+  max-width: 100%;
+  height: auto;
+  min-height: max-content;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+@media (max-width: 720px) {
+  .comments-pane {
+    min-height: 0;
+  }
+}
+.filter-action-card {
+  height: var(--control-h);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--radius) + 3px);
+  background: var(--surface);
+}
+.filter-action-card .filter-icon {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius);
+}
+.dashboard-grid .chart-card {
+  padding: 0;
+  overflow: hidden;
+}
+.dashboard-grid .chart-empty {
+  padding: 14px 2px;
+}
+.dashboard-modal-body .dashboard-grid {
+  margin: 0;
+  display: block;
+  min-height: 0;
+  flex: 1;
+}
+/* ==== dashboard ==== */
+.dashboard-modal-body {
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-modal-body .status-matrix-card {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.dashboard-modal-body .dashboard-matrix-wrap {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 8px 2px 12px;
+}
+.dashboard-modal-body .status-matrix thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.dashboard-modal-body .status-matrix tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.comment-actions {
+  display: flex;
+  gap: 2px;
+}
+.comment-action {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.comment-action:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.comment-action.delete-comment {
+  color: var(--danger);
+}
+.comment-action:disabled,
+.task-view-head-actions .task-header-action:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  color: var(--muted);
+  background: transparent;
+}
+.comment-action svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.header-dashboard-btn {
+  height: var(--btn-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs);
+  font-weight: 600;
+}
+.header-dashboard-btn:hover {
+  background: var(--surface-2);
+}
+.header-dashboard-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-table th {
+  white-space: nowrap;
+  background: var(--brand-tint);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.task-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.external-link {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--brand-ink);
+  padding: 0;
+}
+.external-link:hover {
+  background: var(--brand-soft);
+}
+.external-link svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.field label,
+.field-help,
+.pager span,
+.profile-table th,
+.cache-table th,
+.comment-top,
+.task-table th {
+  font-size: var(--fs-sm);
+}
+.comment-content {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  padding-right: 6px;
+}
+.comment-code {
+  margin: 2px 0 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+.comment-code-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font: var(--font);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.comment-link {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.detail-description-text .comment-content,
+.detail-description-text .comment-code {
+  max-height: none;
+}
+.task-view-grid,
+.comments-pane,
+.comments,
+.comment {
+  min-width: 0;
+}
+.comment-content,
+.comment-code {
+  max-height: 150px;
+}
+.status-matrix {
+  table-layout: fixed;
+}
+.status-matrix th,
+.status-matrix td {
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.status-matrix thead th {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--brand-tint);
+  white-space: nowrap;
+}
+.status-matrix th:first-child,
+.status-matrix td:first-child {
+  text-align: left;
+}
+.status-matrix tbody tr:last-child th,
+.status-matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+.status-matrix tfoot th,
+.status-matrix tfoot td {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 0;
+  background: var(--surface-2);
+}
+/* row names (assignee or priority) in normal weight; only the headers and totals are bold */
+.status-matrix tbody th {
+  font-weight: 400;
+}
+.status-matrix tfoot th {
+  font-weight: 700;
+}
+.status-matrix tfoot td {
+  font-weight: 600;
+}
+.status-matrix-cell {
+  width: 100%;
+  min-height: 22px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+}
+.status-matrix-cell:not(:disabled):hover {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.status-matrix-cell:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.task-copy-card > .detail-description-text {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.task-view-head-actions .task-header-action svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-view-head-actions .delete-task-detail {
+  color: var(--danger);
+}
+.task-view-head-actions .task-header-action:hover {
+  background: var(--surface);
+}
+.task-table tbody {
+  font-size: var(--fs);
+}
+.ageing-cell {
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* a card: the title in full (as many lines as it needs), then one meta line: the assignee badge, the priority (High a red pill, the others plain text), then due date (red pill when overdue) and age as plain text.
+   The line is compact (10-11px text, small badge, no icons) so it fits a laptop's card (about 190px at 1280, 230px at 1536); a narrower card wraps it */
+.kanban-card .kanban-card-title {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+}
+.kanban-card-meta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  margin-top: 11px;
+}
+.kanban-card-meta .user-avatar {
+  margin-right: 5px;    /* a clear space between the badge and the text */
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+/* every part keeps its size; the priority is as wide as its longest value ("Medium", about 41px), so the due dates line up down a column like the ages */
+.kanban-card-meta > * {
+  flex: none;
+}
+.kanban-card-priority {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 42px;
+  height: 18px;
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kanban-card-priority.priority-pill {
+  justify-content: center;
+  min-width: 0;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.kanban-card-priority.priority-high {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+/* a clear space splits the line in two: who and what (badge, priority), then when (due date, age) */
+.kanban-card-meta .kanban-card-priority {
+  margin-right: 10px;
+}
+.kanban-card-due,
+.kanban-card-age {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kanban-card-due {
+  color: var(--muted);
+}
+.kanban-card-due.none {
+  color: var(--faint);
+}
+.kanban-card-due.overdue {
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+}
+.kanban-card-age {
+  margin-left: auto;
+  padding-left: 4px;    /* never closer than this to the date */
+  color: var(--faint);
+}
+/* a narrow card (small screens, about 1024px) can't hold the line: the same two meta lines on every card, badge and priority, then date and age */
+.kanban-card {
+  container-type: inline-size;
+}
+@container (max-width: 190px) {
+  .kanban-card-meta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+  .kanban-card-meta > .kanban-card-priority {
+    grid-column: 2 / 4;
+    justify-self: start;
+    margin-right: 0;
+  }
+  .kanban-card-meta > .kanban-card-due {
+    grid-column: 1 / 3;
+    justify-self: start;
+  }
+}
+/* Status in the task detail: a dropdown for the creator or assignee */
+.task-meta-table th {
+  vertical-align: middle;
+}
+.detail-status-select {
+  width: 100%;
+  height: 30px;
+}
+:root[data-density="compact"] .detail-status-select,
+:root[data-density="compact"] .detail-due-btn {
+  height: var(--btn-sm-h);
+}
+/* the task's status in the detail, tinted as its Kanban column so it reads at a glance */
+.status-tint {
+  font-weight: 600;
+}
+.status-tint[data-status="1"] { background-color: var(--surface-2); color: var(--muted); border-color: var(--line-strong); }
+.status-tint[data-status="2"] { background-color: var(--info-soft); color: var(--info); border-color: var(--info); }
+.status-tint[data-status="3"] { background-color: var(--blocked-soft); color: var(--blocked); border-color: var(--blocked); }
+.status-tint[data-status="4"] { background-color: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+.status-tint[data-status="5"] { background-color: var(--success-soft); color: var(--success); border-color: var(--success); }
+/* High priority in red, on Kanban cards, in the table and in the task detail; Low and Medium stay plain */
+.priority-high { color: var(--danger); font-weight: 600; }
+select.priority-high { background-color: var(--danger-soft); border-color: var(--danger); }
+.detail-status {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid;
+  border-radius: 999px;
+}
+.detail-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.detail-id .comment-action svg {
+  width: 15px;
+  height: 15px;
+}
+/* the task detail header's subtitle: "ID 42" and its copy button, in the header's light text */
+.modal-header .task-detail-sub .detail-id {
+  font-weight: 500;
+}
+.modal-header .task-detail-sub .comment-action {
+  width: 20px;
+  height: 20px;
+  color: var(--on-brand-soft);
+}
+.modal-header .task-detail-sub .comment-action:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--on-brand);
+}
+.modal-header .task-detail-sub .comment-action svg {
+  width: 13px;
+  height: 13px;
+}
+.clear-filters-text,
+.clear-filters-text:hover:not(:disabled) {
+  flex: none;
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 0 12px;
+}
+.clear-filters-text:disabled {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--faint);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.clear-label-short {
+  display: none;
+}
+/* the list's Refresh: a secondary button with icon and label, between the view icons and Clear filters */
+.refresh-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+.refresh-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.task-refresh-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.view-toggle-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-control-card .view-toggle-icon {
+  background: transparent;
+  color: var(--ink);
+}
+.task-control-card .view-toggle-icon:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.task-control-card .view-toggle-icon.active,
+.task-control-card .view-toggle-icon.active:hover:not(:disabled) {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+/* ==== kanban ==== */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.kanban-column-hidden {
+  visibility: hidden;
+}
+.kanban-column {
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.kanban-column.drop-target {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+.kanban-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.kanban-count {
+  min-width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+/* each Kanban column head in its status colour (1 To Do, 2 In Progress, 3 Blocked, 4 Review, 5 Done).
+   Blocked is purple, Pulse's own colour (not in the shared theme), so red means only one thing: an overdue date */
+:root {
+  --blocked: #5b47b0;
+  --blocked-soft: #efecfb;
+}
+:root[data-theme="dark"] {
+  --blocked: #a596ee;
+  --blocked-soft: #262043;
+}
+.kanban-column[data-status="1"] .kanban-column-head { background: var(--surface-2); color: var(--muted); border-top: 3px solid var(--faint); }
+.kanban-column[data-status="2"] .kanban-column-head { background: var(--info-soft); color: var(--info); border-top: 3px solid var(--info); }
+.kanban-column[data-status="3"] .kanban-column-head { background: var(--blocked-soft); color: var(--blocked); border-top: 3px solid var(--blocked); }
+.kanban-column[data-status="4"] .kanban-column-head { background: var(--warning-soft); color: var(--warning); border-top: 3px solid var(--warning); }
+.kanban-column[data-status="5"] .kanban-column-head { background: var(--success-soft); color: var(--success); border-top: 3px solid var(--success); }
+.kanban-cards {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  height: min(560px, calc(100vh - 250px));
+  min-height: 220px;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.kanban-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+/* Compact (Settings > Density): tighter cards and columns */
+:root[data-density="compact"] .kanban-card {
+  padding: 6px 10px;
+}
+:root[data-density="compact"] .kanban-cards {
+  gap: 5px;
+  padding: 6px;
+}
+/* only the creator or assignee can drag a card */
+.kanban-card.movable {
+  cursor: grab;
+}
+.kanban-card.movable:active {
+  cursor: grabbing;
+}
+.kanban-card.dragging {
+  opacity: 0.45;
+}
+.kanban-card.updating {
+  cursor: wait;
+  opacity: 0.65;
+}
+.kanban-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kanban-card:hover {
+    transform: translateY(-1px);
+  }
+}
+.kanban-empty,
+.kanban-load-state {
+  padding: 14px 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.kanban-load-state.error {
+  color: var(--danger);
+}
+@media (max-width: 720px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  /* columns stack on a phone, so a left-out column has no place to keep */
+  .kanban-column-hidden {
+    display: none;
+  }
+  .kanban-cards {
+    height: 420px;
+    min-height: 180px;
+  }
+}
+.task-view-modal .detail-title-text {
+  font-size: 13px;
+}
+.comments-pane .comment-content {
+  font-size: 12px;
+}
+.comments-pane .comment-code {
+  font-size: 11px;
+}
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field-label-row .field-help {
+  font-weight: 500;
+}
+.field-label-row .field-help.limit {
+  font-weight: 700;
+}
+.task-table .title-cell {
+  font-weight: 400;
+}
+@media (min-width: 721px) {
+  .task-table .col-age,
+  .task-table td.ageing-cell {
+    padding-right: 12px;
+    padding-left: 12px;
+    text-align: center;
+  }
+}
+.dashboard-modal-body .status-matrix {
+  width: 100%;
+  min-width: 640px;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.dashboard-modal-body .status-matrix th,
+.dashboard-modal-body .status-matrix td {
+  padding: var(--cell-pad);
+  font-size: var(--fs-sm);
+}
+.dashboard-modal-body .status-matrix thead th {
+  font-size: var(--fs-xs);
+}
+.status-matrix th:first-child,
+.status-matrix td:first-child {
+  width: 280px;
+  overflow-wrap: anywhere;
+}
+/* Total column: the header keeps the header colour, the footer the footer colour; body cells are lightly filled and bold, like the Total row */
+.status-matrix th:last-child,
+.status-matrix td:last-child {
+  width: 64px;
+  border-left: 1px solid var(--line);
+}
+.status-matrix tbody td:last-child {
+  background: var(--bg);
+  font-weight: 600;
+}
+.status-matrix tbody td:last-child .status-matrix-cell,
+.status-matrix tfoot td .status-matrix-cell {
+  font-weight: 600;
+}
+.status-matrix thead th:first-child {
+  border-top-left-radius: calc(var(--radius-lg) - 1px);
+}
+.status-matrix thead th:last-child {
+  border-top-right-radius: calc(var(--radius-lg) - 1px);
+}
+.status-matrix tfoot th:first-child {
+  border-bottom-left-radius: calc(var(--radius-lg) - 1px);
+}
+.status-matrix tfoot td:last-child {
+  border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+}
+.meta-grid .field {
+  align-content: start;
+}
+.tag-editor {
+  min-height: var(--control-h);
+  display: flex;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 3px 8px;
+}
+.tag-editor:focus-within {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+.tag-chips {
+  display: contents;
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 3px 6px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.tag-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag-chip button {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  line-height: 1;
+}
+.tag-chip button:hover {
+  background: var(--line);
+  color: var(--danger);
+}
+.tag-entry {
+  min-width: 80px;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 3px 2px;
+}
+.tag-editor + .field-help {
+  margin-top: -2px;
+}
+.due-overdue {
+  color: var(--danger) !important;
+  font-weight: 600;
+}
+/* an open task 21 days old or more (AGE_OLD_DAYS): its age in red text, no pill, so the overdue date stays the strongest mark */
+.age-old {
+  color: var(--danger) !important;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .shell {
+    padding: 16px 16px 40px;
+  }
+  .task-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .task-table,
+  .task-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .task-table thead {
+    display: none;
+  }
+  .task-table tbody {
+    display: grid;
+    gap: 9px;
+  }
+  .task-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .task-table tbody tr:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+  }
+  .task-table td {
+    display: block;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    min-width: 0;
+  }
+  .task-table td:before {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .task-table td:before {
+    content: attr(data-label);
+  }
+  .task-table td.title-cell {
+    order: -1;
+    grid-column: 1/-1;
+  }
+  .pager {
+    margin-top: 12px;
+  }
+  .task-detail-cards {
+    gap: 8px;
+    padding: 8px;
+  }
+  .kanban-column-head {
+    padding: 8px 10px;
+  }
+  .kanban-card {
+    padding: 10px;
+  }
+}
+@media (max-width: 380px) {
+  .clear-label-full {
+    display: none;
+  }
+  .clear-label-short {
+    display: inline;
+  }
+}
+/* ==== calendar ==== */
+.calendar-head h2 {
+  flex: none;
+}
+.calendar-assignee {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 190px;
+  max-width: 100%;
+  height: 32px;
+  margin-left: auto;
+}
+:root[data-density="compact"] .calendar-assignee {
+  height: var(--control-h);
+}
+.calendar-toolbar {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+  grid-template-columns: 36px 1fr 36px;
+  margin-bottom: 10px;
+}
+.calendar-toolbar .icon-btn {
+  font-size: 22px;
+}
+.calendar-toolbar strong {
+  text-align: center;
+  font-size: 15px;
+}
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.calendar-weekdays {
+  background: var(--brand-tint);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.calendar-weekdays span {
+  padding: 8px;
+  text-align: center;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.calendar-grid {
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  overflow: hidden;
+}
+.calendar-day,
+.calendar-blank {
+  min-height: 88px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  padding: 7px;
+  text-align: left;
+}
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.calendar-day-number {
+  font-size: 12px;
+  font-weight: 500;
+}
+.calendar-statuses {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.calendar-status-count {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 3px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10px;
+  text-align: left;
+}
+.calendar-status-count:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.calendar-status-count span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calendar-status-count.todo {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.calendar-status-count.blocked {
+  background: var(--blocked-soft);
+  color: var(--blocked);
+}
+.calendar-status-count.review {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.calendar-status-count.progress {
+  background: var(--info-soft);
+  color: var(--info);
+}
+/* red only for overdue: a day before today with open tasks (Done is never counted) */
+.calendar-day.past .calendar-status-count {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+/* while a screen loads, its frame stays in place, dimmed, and the numbers fill in: no jump in size */
+.calendar-grid,
+.dashboard-matrix-wrap,
+.task-list {
+  transition: opacity .15s ease;
+}
+.is-loading {
+  opacity: .5;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .calendar-assignee {
+    min-width: 0;
+  }
+  .calendar-day,
+  .calendar-blank {
+    min-height: 76px;
+    padding: 4px;
+  }
+  .calendar-status-count {
+    padding: 3px;
+    font-size: 9px;
+  }
+  .calendar-status-count span:first-child {
+    max-width: 45px;
+  }
+}
+.calendar-day.today {
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+/* header: icon + short label for every action (labels hide below 1000px, then icons only); no tooltips */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-icon-btn {
+  padding: 0 12px;
+  justify-content: center;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .header-label {
+    display: none;
+  }
+  .header-icon-btn {
+    width: var(--btn-h);
+    padding: 0;
+  }
+}
+.header-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.header-add-btn svg {
+  stroke-width: 2.4;
+}
+/* the More menu: the account menu's look under the button, holding Dashboard, Calendar, Export tasks and Users; Add task stays a button beside it */
+.actions-area {
+  position: relative;
+}
+.actions-menu {
+  min-width: 190px;
+}
+.header-dashboard-btn .actions-chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: -2px;
+}
+#actionsBtn[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+@media (max-width: 1000px) {
+  .header-dashboard-btn .actions-chevron {
+    display: none;
+  }
+}
+/* phones: the logo alone, so the header icons and the account button fit */
+@media (max-width: 480px) {
+  .brand-name {
+    display: none;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+}
+/* login: the wordmark, the app's intro on the left, the login card on the right */
+/* ==== login ==== */
+.login {
+  min-height: 100vh;
+  padding: 32px 3.4vw 36px;
+}
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--brand-ink);
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+.brand-wordmark:before {
+  content: "";
+  width: 18px;
+  height: 25px;
+  margin-right: 3px;
+  background: repeating-linear-gradient(to bottom, transparent 0 5px, var(--brand-line) 5px 7px);
+}
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 48px;
+  align-items: center;
+  margin: 64px auto 0;
+  max-width: 1100px;
+}
+.login .intro h1 {
+  font: 700 38px/1.12 Georgia, serif;
+  letter-spacing: -1px;
+  margin: 16px 0;
+}
+.login .intro > p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 560px;
+}
+.group-badge {
+  display: inline-block;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  font-size: 11px;
+}
+.login-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+.login-feature {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.login-feature strong {
+  display: block;
+  font-size: 14px;
+}
+.login-feature p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.feature-icon {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border-radius: var(--radius);
+  padding: 9px;
+  display: grid;
+  place-items: center;
+}
+.login svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.login .card {
+  background: var(--surface);
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.login .card h2 {
+  font-size: 23px;
+  margin: 0 0 8px;
+}
+.login .card > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+.login label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.login-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 16px;
+  color: var(--muted);
+  gap: 12px;
+  background: var(--surface);
+}
+/* the login fields: the label sits inside the field and moves up, small, once the field has focus or text (so it never disappears) */
+.login .login-input {
+  position: relative;
+  margin-top: 14px;
+}
+.login .login-input > label {
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  pointer-events: none;
+  transition: top 0.15s, font-size 0.15s;
+}
+.login .login-input:has(input:focus, input:not(:placeholder-shown)) > label {
+  top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.login .login-input input {
+  padding: 20px 0 6px;
+}
+.login .login-input input::placeholder {
+  color: transparent;
+}
+.login-input:focus-within {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+  color: var(--brand-ink);
+}
+.login-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 11px 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.login .password-toggle {
+  position: absolute; /* the eye just left of the field's ×: the × is always the last icon, so it lines up in every field */
+  right: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+}
+.login .login-input .input-clear-wrap > input {
+  padding-right: 22px; /* the text stops before the × */
+}
+.login .login-input:has(.password-toggle) .input-clear-wrap > input {
+  padding-right: 58px; /* before the eye and the × */
+}
+.login .login-input button.input-clear {
+  right: -6px; /* at the end of the box: the row's own padding is the only space after it */
+}
+.login #loginBtn {
+  width: 100%;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  margin-top: 22px;
+}
+.login #loginBtn:hover {
+  background: var(--brand-hover);
+}
+.login #loginBtn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.login .error {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-soft);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  color: var(--danger);
+  margin: 24px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .login {
+    padding: 24px;
+  }
+  .login-layout {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    margin-top: 30px;
+    gap: 28px;
+  }
+  .login .intro h1 {
+    font-size: 32px;
+  }
+  .login .intro > p {
+    font-size: 14px;
+  }
+  .login-features {
+    display: none;
+  }
+  .brand-wordmark {
+    font-size: 34px;
+  }
+}
+/* ==== dialogs ==== */
+/* every dialog: <dialog class="modal"> > .modal-header (h2, p, .modal-close) > .modal-body > .modal-actions; sync.js builds the same markup */
+dialog.modal {
+  display: none;
+  flex-direction: column;
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog.modal[open] {
+  display: flex;
+}
+dialog.modal::backdrop {
+  background: var(--backdrop);
+}
+/* dialogs fade in softly (off when the system asks for less motion) */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal[open] {
+    animation: modal-in .16s ease-out;
+  }
+  dialog.modal[open]::backdrop {
+    animation: backdrop-in .16s ease-out;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(.99);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.modal-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.modal-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: var(--dialog-head-pad);
+  border-bottom: 1px solid var(--brand-hover);
+  background: var(--brand);
+}
+.modal-header > div:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.modal-header h2 {
+  margin: 0;
+  color: var(--on-brand);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.modal-header p {
+  margin: 0;
+  color: var(--on-brand-soft);
+  font-size: 12px;
+}
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.modal-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--on-brand-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--on-brand);
+  cursor: pointer;
+}
+.modal-header-actions .modal-close {
+  margin-left: 0;
+}
+.modal-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.modal-close:hover {
+  background: var(--on-brand-hover);
+  color: var(--on-brand);
+}
+/* dark: every dialog header is a raised dark surface with the text colour (the blue is kept for actions: primary buttons, focus, links); light keeps the brand blue */
+:root[data-theme="dark"] .modal-header {
+  --on-brand: var(--ink);
+  --on-brand-soft: var(--muted);
+  --on-brand-line: var(--line-strong);
+  --on-brand-hover: var(--surface-2);
+  border-bottom-color: var(--line);
+  background: var(--surface);
+}
+/* icon buttons in a dialog header (refresh, task actions) sit on the blue: white outline */
+dialog.modal .modal-header .icon-btn {
+  width: 32px;
+  height: 32px;
+  border-color: var(--on-brand-line);
+  background: transparent;
+  color: var(--on-brand);
+}
+dialog.modal .modal-header .icon-btn:hover:not(:disabled) {
+  background: var(--on-brand-hover);
+  color: var(--on-brand);
+}
+dialog.modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.modal-actions {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: var(--dialog-actions-pad);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+dialog.dashboard-modal {
+  width: min(760px, calc(100vw - 32px));
+  height: min(640px, calc(100dvh - 32px));
+}
+dialog.calendar-modal {
+  width: min(840px, calc(100vw - 32px));
+}
+dialog.task-view-modal {
+  width: min(980px, calc(100vw - 32px));
+  height: min(680px, calc(100dvh - 32px));
+  background: var(--bg);
+}
+@media (max-width: 640px) {
+  dialog.modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  dialog.task-view-modal,
+  dialog.dashboard-modal {
+    height: calc(100dvh - 16px);
+  }
+}
+dialog.confirm-box {
+  width: min(460px, calc(100vw - 32px));
+}
+dialog.api-error-modal {
+  width: min(740px, calc(100vw - 32px));
+}
+dialog.calendar-modal .modal-header {
+  flex-wrap: wrap;
+}
+.form-error {
+  margin: 10px 0 0;
+  color: var(--danger);
+}
+/* comment top line: author badge, time, actions at the right; quiet so the comment text leads */
+.comment-top {
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.user-avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: default;
+}
+/* the full username shows at once on hover, to the right of the badge */
+.user-avatar[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 6px);
+  z-index: 5;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.comment-time {
+  font-size: var(--fs-xs);
+  color: var(--faint);
+  cursor: default;
+}
+.comment-top .comment-actions {
+  margin-left: auto;
+}
+
+/* comments page by 50 after the last id: older ones on request */
+.comments-older {
+  display: block;
+  margin: 10px auto 4px;
+}
+/* ==== filter row ==== */
+/* the filters in one card (dropdowns and search on a light fill, Clear filters at its right end); the list's view icons and Refresh in a second card on the right, the same height */
+.list-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.filters {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  /* My, then each dropdown at least as wide as its label (text + 48px padding and arrow): assignee, status, priority, tag, due date, created; then the search, the widest (column picker, text, ×, →), and Clear filters */
+  grid-template-columns: auto minmax(110px, 1.3fr) minmax(92px, 1fr) minmax(98px, 1fr) minmax(80px, 1fr) minmax(106px, 1fr) minmax(100px, 1.5fr) minmax(190px, 2fr) auto;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.filters .input {
+  background-color: var(--surface);
+}
+/* My: a small button before Assignee, tinted while Assignee is you */
+.filters .btn.my-tasks {
+  padding: 0 12px;
+  font-weight: 600;
+}
+.filters .btn.my-tasks.filter-applied {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.filters .input.filter-applied {
+  border-color: var(--brand-line);
+  background-color: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.filter-search {
+  min-width: 0;
+  margin: 0;
+}
+.list-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+/* below 1360px the filter row takes the full width (still one row) and the view icons and Refresh go under it, at the right */
+@media (max-width: 1360px) {
+  .list-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .list-controls {
+    align-self: flex-end;
+  }
+}
+@media (max-width: 1060px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-search {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .filter-search {
+    grid-column: auto;
+  }
+}
+
+/* Created filter's Custom range: From and To side by side, a message under them */
+.created-range-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.created-range-note {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--danger);
+}
+
+/* ==== export dialog ==== */
+/* The same Export dialog in every app. Paste this block unchanged into css/<app>.css (after the app's dialog section).
+   Markup: <dialog id="exportDialog" class="modal export-dialog"> > .modal-header (title "Export <things>", subtitle "CSV · one row per <thing>", ×)
+   > .modal-body.export-body: [the app's own fields, each a .field] > label.export-scope (input#exportUseFilters, span > strong "Use the filters applied on the main page", small hint, ul.export-filter-list > li per picked filter)
+   The header subtitle ends with the maximum: "CSV · one row per <thing> · up to 1,000,000 rows" (/info export_limit).
+   > div.export-options: .field Rows (label, div.export-rows > input#exportRows type=number min 1 max = export_limit, 5,000 by default and editable, button.export-rows-toggle (chevron) opening ul#exportRowsMenu.export-rows-menu > li > button[data-rows]: 500 / 1,000 / 2,500 / 5,000 / 10,000 / 25,000 / 50,000 / 100,000 / 250,000 / 500,000 (each only when below the maximum) / "Max (1,000,000)") and .field Order (label, select)
+   > p.export-note (empty; only a failed download's message)
+   > .modal-actions: Cancel, then the primary "Download CSV". A number above the maximum becomes the maximum when the box is left; while typed out of range the box is red and Download is off; no message. No count before the download. */
+/* short enough never to scroll, so nothing clips the Rows menu; the header and the action row round their own corners */
+dialog.export-dialog {
+  width: min(520px, calc(100vw - 32px));
+  overflow: visible;
+}
+dialog.export-dialog .modal-body.export-body {
+  display: grid;
+  gap: 14px;
+  overflow: visible;
+}
+dialog.export-dialog .modal-header {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+dialog.export-dialog .modal-actions {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.export-body .field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+.export-scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.export-scope.disabled {
+  opacity: .6;
+  cursor: default;
+}
+.export-scope input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+.export-scope span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs);
+}
+.export-scope small {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.export-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.export-filter-list:empty,
+.export-filter-list.hidden {
+  display: none;
+}
+.export-filter-list li {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.export-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.export-rows {
+  position: relative;
+}
+.export-rows input {
+  width: 100%;
+  padding-right: 34px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.export-rows input::-webkit-inner-spin-button,
+.export-rows input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.export-rows input:invalid {
+  border-color: var(--danger);
+}
+.export-rows-toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.export-rows-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.export-rows-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+  max-height: 248px;
+  overflow-y: auto;
+}
+.export-rows-menu.hidden {
+  display: none;
+}
+.export-rows-menu button {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.export-rows-menu button:hover,
+.export-rows-menu button.active {
+  background: var(--surface-2);
+}
+.export-note:empty {
+  display: none;
+}
+.export-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+@media (max-width: 520px) {
+  .export-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==== pager ==== */
+/* every Previous / Next in the app: <div class="pager ..." role="group" aria-label="Pages"> > button.btn.secondary.pager-btn (aria-label "Previous page", left chevron) + span.pager-label ("Page N", or "Page N of M" when the total is known) + button.btn.secondary.pager-btn (aria-label "Next page", right chevron); the app only places the group */
+.pager .pager-btn {
+  flex: 0 0 auto;
+  width: var(--btn-h);
+  padding: 0;
+}
+.pager .pager-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pager .pager-btn:disabled {
+  background: var(--bg);
+  color: var(--faint);
+  border-color: var(--line);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.pager .pager-label {
+  min-width: 54px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==== account dialog ==== */
+/* My profile, the password form and the row list Sync shares: the same #accountDialog and .kv-list in every app. Paste this block unchanged into css/<app>.css after the app's dialog section.
+   Markup: <dialog id="accountDialog" class="modal account-dialog"> > .modal-header (#accountDialogTitle, #accountDialogSub, #closeAccountDialog) > #accountDialogBody.modal-body > #accountDialogActions.modal-actions (hidden when empty).
+   Account menu: My profile, User management, Sync (opens js/sync.js's dialog), Settings, Logout (asks "Logout?" with the body <p class="confirm-text">Are you sure you want to logout?</p>, actions Cancel then the primary Logout).
+   Row list (My profile, Sync): <div class="kv-list"> > <div class="kv-row"> > <span class="kv-label"><svg> icon + label</span> + <span class="kv-value">value, or "-", or the value and its button</span>; label left, value right, one line between rows.
+   Menu: <div class="account-menu hidden" role="menu"> > button.account-menu-item (person icon "My profile"), button#sync.account-menu-item (sync arrows "Sync"), button.account-menu-item (exit icon "Logout", class account-menu-logout: red text and icon); no divider.
+   My profile: three cards (div.kv-section > p.kv-group caption + .kv-list): Account (ID, Created, Username with button#copyUsernameBtn.profile-edit, Password <span class="profile-secret">•••••••• (always 8)</span> + button#changePasswordBtn.profile-edit with a pencil),
+   Access (Role, Permissions: ✓ lists ID and Name, ✗ when none) and Profile (Name, Job title, Email, Mobile, City, Country, About); action Edit turns only the Profile rows into inputs in place (<form id="profileForm" class="profile-form">, each value an input.kv-input, About a textarea), Save sends only what changed.
+   Password form (title "Update password", subtitle "Set a new password for your account."): <form id="passwordForm" class="account-form"> two .field (label + input), p.field-help, p.error#passwordError; actions: Cancel (back to My profile), then the primary "Update password" (form="passwordForm"); success returns to My profile with the toast "Password updated." */
+dialog.account-dialog {
+  width: min(440px, calc(100vw - 32px));
+}
+dialog.account-dialog > .modal-body:empty {
+  display: none;
+}
+.account-dialog .confirm-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs);
+}
+dialog.account-dialog > .modal-body {
+  padding: var(--dialog-pad);
+  background: var(--surface);
+  font-size: var(--fs);
+}
+.kv-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  font-size: var(--fs);
+}
+/* a small caption over a group of rows (My profile: Account, Access, Profile) */
+.kv-group {
+  margin: 14px 2px 6px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.kv-group:first-child {
+  margin-top: 0;
+}
+/* My profile's groups (Account, Access, Profile): a caption right over its own card, the cards apart; the dialog a fixed height, scrolling inside */
+.kv-section + .kv-section,
+.kv-section + .profile-form {
+  margin-top: 14px; /* in Edit the Profile card is inside the form */
+}
+/* My profile's sections: each one card, its header (the title, and the pencil on the right when the card can change) over its rows */
+.kv-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.kv-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px 4px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.kv-group-head > .kv-group {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs);
+  font-weight: 600;
+}
+.kv-section > .kv-list {
+  border: 0;
+  border-radius: 0;
+}
+dialog.account-dialog:has(.kv-section) {
+  max-height: min(640px, calc(100dvh - 32px));
+}
+/* scrollbars: slim and always there, so a list, table or dialog that scrolls says so; faint at rest, clearer under the pointer, darkest while dragged; the same as Atom's pages (WebKit/Blink styles only: the standard scrollbar-width would bring back the hidden overlay bar) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  border-radius: 3px;
+}
+:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+::-webkit-scrollbar-thumb:active {
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+}
+.kv-row:first-child {
+  border-top: 0;
+}
+.kv-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.kv-label svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kv-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+/* My profile, editing in place: each row's value becomes an input, the label stays on the left */
+.kv-value:has(.kv-input) {
+  flex: 1 1 auto;
+}
+.kv-input {
+  width: 100%;
+  max-width: 260px;
+  height: var(--control-h);
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  text-align: left;
+}
+textarea.kv-input {
+  height: auto;
+  min-height: 64px;
+  padding: 6px 10px;
+  resize: vertical;
+}
+.kv-input:focus {
+  border-color: var(--brand);
+  outline: 0;
+  box-shadow: var(--ring);
+}
+/* the × in every editable text field of the account dialog (inputClears in js/app.js, the same in every app): on the right, only while the field has text;
+   the ink colour, so dark on the light theme and light on the dark one */
+.input-clear-wrap {
+  position: relative;
+  display: flex; /* no line gap under the field */
+  width: 100%;
+  min-width: 0;
+}
+/* My profile's tabs: Account (ID, login details, access: the same everywhere) and Profile (the editable fields), the chosen one underlined; the dialog keeps the
+   Account tab's height on both, so switching never resizes it, and a long Profile scrolls inside */
+.pf-tabs { /* just below the header, centred; only the chosen tab is underlined */
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: -6px 0 12px; /* 12px above the first card */
+}
+.pf-tabs button {
+  height: 36px;
+  padding: 0 12px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--brand);
+}
+.pf-pane {
+  display: grid;
+  gap: 14px;
+}
+.pf-pane[hidden] {
+  display: none;
+}
+.login-input .input-clear-wrap {
+  flex: 1; /* the login field keeps its row: icon, field, × */
+}
+input[type="search"]::-webkit-search-cancel-button {
+  display: none; /* the page's × replaces the browser's */
+}
+.password-field .input-clear-wrap > input { /* a password field: the eye left of the ×, the × last like every field's */
+  padding-right: 66px;
+}
+.account-dialog .password-eye {
+  z-index: 1;
+}
+.input-clear-wrap:has(> .kv-input) {
+  max-width: 260px; /* a row field's own width: the wrap takes it, the field fills the wrap */
+}
+.input-clear-wrap > input {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  padding-right: 36px;
+}
+/* a locked field (My profile's ID): muted on the soft surface, never editable */
+.kv-input:disabled {
+  color: var(--muted);
+  background: var(--surface-2);
+  cursor: not-allowed;
+}
+button.input-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.75;
+}
+button.input-clear:hover {
+  opacity: 1;
+  background: var(--surface-2);
+}
+button.input-clear.search {
+  color: var(--danger); /* a search field's ×: red */
+  opacity: 1;
+}
+button.input-clear[hidden] {
+  display: none;
+}
+button.input-clear svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.account-dialog .profile-secret {
+  letter-spacing: 2px;
+}
+.account-dialog .profile-edit {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.account-dialog .profile-edit:hover {
+  background: var(--brand-soft);
+}
+.account-dialog .profile-edit svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-dialog .account-form {
+  display: grid;
+  gap: 14px;
+}
+.account-dialog .account-form .field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.account-dialog .account-form label {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs);
+  font-weight: 600;
+}
+.account-dialog .account-form textarea {
+  width: 100%;
+  min-height: 72px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  resize: vertical;
+}
+.account-dialog .account-form input {
+  width: 100%;
+  height: var(--control-h);
+  margin: 0;
+  padding: var(--control-pad);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  font-weight: 400;
+}
+.account-dialog .account-form input:focus,
+.account-dialog .account-form textarea:focus {
+  border-color: var(--brand);
+  outline: 0;
+  box-shadow: var(--ring);
+}
+.account-dialog .account-form select {
+  width: 100%;
+  max-width: none;
+}
+.account-dialog .account-form select:disabled {
+  background-color: var(--surface-2);
+  color: var(--muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.account-dialog .password-field {
+  position: relative;
+  display: block;
+}
+.account-dialog .password-field input {
+  padding-right: 66px; /* the text stops before the eye and the × */
+}
+.account-dialog .password-eye {
+  position: absolute;
+  top: 50%;
+  right: 32px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.account-dialog .password-eye:hover {
+  background: none;
+  color: var(--ink);
+}
+.account-dialog .password-eye svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-dialog .account-form .field-help {
+  margin: -6px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.account-dialog .account-form .error,
+.account-dialog .profile-form .error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+.account-dialog .account-form .error.hidden,
+.account-dialog .profile-form .error.hidden {
+  display: none;
+}
+.account-dialog .profile-form .error {
+  margin-top: 10px;
+}
+dialog.account-dialog > .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: var(--dialog-actions-pad);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+dialog.account-dialog > .modal-actions.hidden {
+  display: none;
+}
+dialog.account-dialog > .modal-actions button {
+  height: var(--btn-h);
+  margin: 0;
+  padding: var(--btn-pad);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  font-weight: 600;
+  cursor: pointer;
+}
+dialog.account-dialog > .modal-actions button:hover {
+  background: var(--surface-2);
+}
+dialog.account-dialog > .modal-actions button.primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+dialog.account-dialog > .modal-actions button.primary:hover {
+  background: var(--brand-hover);
+}
+dialog.account-dialog > .modal-actions button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+/* account menu (under the avatar): My profile, Sync, Logout (in red), no divider; the app positions it (its avatar wrapper is position: relative) */
+.account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: max-content;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.account-menu.hidden {
+  display: none;
+}
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px 0 11px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.account-menu-item:hover {
+  background: var(--surface-2);
+}
+.account-menu-logout {
+  color: var(--danger);
+}
+.account-menu-logout:hover {
+  background: var(--danger-soft);
+}
+.account-menu-item svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* dropdowns in this dialog (User management's status, My profile's Country): one arrow, clear of the right edge */
+.account-dialog select.kv-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%235f6b7a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 14px;
+  cursor: pointer;
+}
+/* User management (account menu, people icon "User management"): the users of the app's role, a page at a time; #accountDialogBody > .users-manage >
+   form.users-tools (the shared .search-box: Username; select#usersStatus.kv-input All / Active / Inactive, button#usersClear.btn.users-clear "Clear filters") > .users-table-wrap > table.users-table (Created, ID, Username, Name, Role, Permissions (✓ or ✗), Last active, Status: span.users-status.is-active or .is-inactive) > div.pager.users-pager (the shared pager) */
+dialog.account-dialog:has(.users-manage) {
+  width: min(920px, calc(100vw - 32px)); /* every column fits: Permissions, Username and Name wrap instead of scrolling sideways */
+}
+.users-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.users-tools .search-box {
+  flex: 1;
+}
+.users-tools > select.kv-input {
+  flex: 0 0 120px;
+  max-width: none;
+}
+/* Clear filters at the right end, as on the app's own filter row: red tint while a filter is in use, grey and disabled otherwise */
+.users-tools .users-clear,
+.users-tools .users-clear:hover:not(:disabled) {
+  flex: none;
+  padding: 0 12px;
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.users-tools .users-clear:disabled {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--faint);
+  opacity: 1;
+  cursor: not-allowed;
+}
+/* the list's refresh (button.btn.secondary.users-refresh, icon only) and New user (users granted permission 61), after Clear filters */
+.users-tools .users-refresh {
+  flex: none;
+  width: var(--btn-h);
+  padding: 0;
+}
+.users-tools .users-refresh svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.users-tools .users-new {
+  flex: none;
+  padding: 0 12px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.users-tools .users-new:hover {
+  background: var(--brand-hover);
+}
+.users-table-wrap {
+  height: min(440px, 55vh); /* a fixed height: the dialog keeps its size while users load, so it never jumps */
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.users-table {
+  width: 100%;
+  table-layout: fixed; /* the columns keep their widths below; Username takes the rest */
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.users-table th,
+.users-table td {
+  padding: var(--cell-pad);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+/* one line per user: a value longer than its column ends in "…" (the full text on hover); a click on it opens dialog#usersCellDialog with the value in full */
+.users-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.users-table td.is-cut {
+  cursor: pointer;
+}
+.users-table td.is-cut:hover {
+  color: var(--brand);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* Permissions (My profile, User management): a ✓ (button.permissions-open, a click opens table.permissions-table in the small dialog: ID, Name from /info) or a ✗ (span.permissions-none) */
+.permissions-open {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--success);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.permissions-open:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.permissions-open:focus-visible {
+  outline: 0;
+  box-shadow: var(--ring);
+}
+.permissions-none {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  color: var(--muted);
+}
+.permissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.permissions-table th,
+.permissions-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.permissions-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+.permissions-table th:first-child,
+.permissions-table td:first-child {
+  width: 72px;
+}
+.permissions-table tr:last-child td {
+  border-bottom: 0;
+}
+/* the cut cell's dialog (.modal.account-dialog.users-cell-dialog, over User management): the column as the title, the ID as the subtitle, p.users-cell-value the full value, wrapped; a user's permissions use it too */
+dialog.users-cell-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(520px, calc(100dvh - 32px)); /* a long list (permissions) scrolls inside; never the full screen */
+}
+.users-cell-value {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.users-table th:nth-child(1) { width: 7%; } /* ID */
+.users-table th:nth-child(2) { width: 12%; } /* Created */
+.users-table th:nth-child(3) { width: 32%; } /* Username */
+.users-table th:nth-child(4) { width: 6%; } /* Role */
+.users-table th:nth-child(5) { width: 12%; } /* Permissions */
+.users-table th:nth-child(6) { width: 12%; } /* Last active */
+.users-table th:nth-child(7) { width: 11%; } /* Status */
+.users-table th:nth-child(8) { width: 8%; } /* Action */
+.users-table .users-muted { color: var(--muted); }
+.users-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--brand-tint);
+  color: var(--ink);
+}
+.users-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.users-table-wrap[aria-busy="true"] tbody {
+  opacity: 0.55; /* the next page or a new search: the rows on screen stay, dimmed, until the new ones arrive */
+}
+.users-table .users-note {
+  text-align: center;
+  color: var(--muted);
+}
+.users-table .users-note.error {
+  color: var(--danger);
+}
+.users-status {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.users-status.is-active {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.users-status.is-inactive {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+/* Update user (permission 62): the Action column (th/td.users-row-action), whose ⋯ (button.users-action) opens #usersMenu, the account menu's look (.account-menu, .account-menu-item;
+   Deactivate in red as .account-menu-logout) placed by the app under the ⋯ inside .users-manage, so the table's scroll never clips it; each item opens its form, whose Deactivate is .modal-actions button.danger */
+.users-manage {
+  position: relative;
+}
+.users-menu {
+  position: absolute;
+  z-index: 5;
+}
+.users-table th.users-row-action,
+.users-table td.users-row-action {
+  text-align: center;
+}
+.users-table td.users-row-action {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.users-table .users-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.users-table .users-action:hover,
+.users-table .users-action[aria-expanded="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.users-table .users-action svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+dialog.account-dialog > .modal-actions button.danger,
+dialog.account-dialog > .modal-actions button.danger:hover {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.users-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ==== dropdown search ==== */
+/* picker.js: the search list of a long dropdown (select[data-searchable] with more than 10 choices) */
+.select-picker {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: min(360px, 60vh);
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.select-picker .input {
+  flex-shrink: 0;
+}
+.select-picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.select-picker li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px;
+  border-radius: var(--radius);
+  font-size: var(--fs);
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+}
+.select-picker li small {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.select-picker li.active {
+  background: var(--brand-soft);
+}
+.select-picker li[aria-selected="true"] {
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+.select-picker li.picker-note {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  cursor: default;
+}
+
+/* ==== login head ==== */
+/* the login card opens with a header like a dialog's: --brand fill, "Login" in white, then which accounts the page is for (from the hidden #role field) */
+.login .card .login-head {
+  display: grid;
+  gap: 2px;
+  margin: -26px -26px 8px;
+  padding: var(--dialog-head-pad);
+  border-bottom: 1px solid var(--brand-hover);
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--brand);
+}
+.login .card .login-head h2 {
+  margin: 0;
+  color: var(--on-brand);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.login .card .login-head p {
+  margin: 0;
+  color: var(--on-brand-soft);
+  font-size: 12px;
+}
+
+/* ==== search ==== */
+/* every search box, the same in every app: one box that looks like an input. Markup: <div class="search-box"> > select.search-field (the one column searched, at the left) + input.search-input (with a placeholder)
+   + button.search-clear (×) + button.search-submit (→, brand colour, so it reads as submit). It runs on Enter or →, never while typing; × empties the box and searches again (the shared click handler in js/app.js);
+   × and → show only while the box has text (every search input has a placeholder, so :placeholder-shown means empty). The app only sets the box's width. */
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-h);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.search-box:focus-within {
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+.search-box select.search-field {
+  flex: none;
+  width: auto;
+  max-width: 45%;
+  height: 100%;
+  margin: 0;
+  padding: 0 22px 0 10px !important;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: var(--radius) 0 0 var(--radius);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%235f6b7a' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+}
+.search-box input.search-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs);
+  outline: none;
+}
+.search-box .search-submit {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  margin: 0 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.search-box .search-submit:hover {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.search-box .search-submit svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* the × and → in every search box (the same in every app): × between the text and the → search button, both shown only while the box has text
+   (every search input has a placeholder, so :placeholder-shown means empty); it empties the box and searches again, like the search button */
+.search-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--danger); /* a search box's ×: red in both themes, as on every page */
+  cursor: pointer;
+}
+.search-clear:hover {
+  background: transparent; /* no fill on hover: just the red × */
+  color: var(--danger);
+}
+input:placeholder-shown + .search-clear,
+input:placeholder-shown ~ .search-submit {
+  display: none !important; /* × and → show only while the box has text (Enter still searches an empty box) */
+}
+.search-clear svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* Markdown in comments and the task description (app.js markdownBlocks) */
+.comment-content.md {
+  white-space: normal;
+}
+.md > * + *,
+.md blockquote > * + * {
+  margin-top: 6px;
+}
+.md p,
+.md ul,
+.md ol,
+.md blockquote,
+.md hr,
+.md .md-heading {
+  margin: 0;
+}
+.md .md-heading {
+  font-size: 1.05em;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.md h1.md-heading {
+  font-size: 1.25em;
+}
+.md h2.md-heading {
+  font-size: 1.15em;
+}
+.md ul,
+.md ol {
+  padding-left: 20px;
+}
+.md li + li,
+.md li > ul,
+.md li > ol {
+  margin-top: 2px;
+}
+.md li.md-task {
+  list-style: none;
+  margin-left: -18px;
+}
+.md li.md-task input {
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+}
+.md blockquote {
+  padding: 2px 0 2px 10px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.md .comment-code {
+  max-height: none;
+}
+.md-code {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: 0.92em ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.md-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.md-table {
+  border-collapse: collapse;
+}
+.md-table th,
+.md-table td {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.md-table th {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.login-input:has(button.input-clear[hidden]) .password-toggle,
+.password-field:has(button.input-clear[hidden]) .password-eye { /* the eye shows only while the field has text, like its × */
+  display: none;
+}
