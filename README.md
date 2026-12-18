@@ -66,3 +66,7 @@ The image has no `.env`: the host passes the three secrets as environment variab
 ## Upgrade Electron
 
 Change `ELECTRON_VERSION` in the `Dockerfile` and read that release's notes for what a project must change.
+
+## License
+
+MIT: see [LICENSE](LICENSE).
